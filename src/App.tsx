@@ -1,16 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type Entry, type EntryType, type View } from "./types";
-import LandingFeatures from "./components/landing/LandingFeatures";
-import LandingFooter from "./components/landing/LandingFooter";
-import LandingHeader from "./components/landing/LandingHeader";
-import LandingHowItWorks from "./components/landing/LandingHowItWorks";
-import LandingQuotes from "./components/landing/LandingQuotes";
 import PageBackdrop from "./components/PageBackdrop";
 import SiteHeader from "./components/landing/SiteHeader";
-import { IconBtn, strokeIcon } from "./components/IconBtn";
 import QuoteCardModal from "./components/QuoteCard";
-import ReadingProgress from "./components/ReadingProgress";
-import SharePanel from "./components/SharePanel";
 import WriteSheet from "./components/WriteSheet";
 import BukuView from "./views/BukuView";
 import DashboardView from "./views/DashboardView";
@@ -24,6 +16,8 @@ import BacaView from "./views/BacaView";
 import KenanganView from "./views/KenanganView";
 import KapsulView from "./views/KapsulView";
 import PengaturanView from "./views/PengaturanView";
+import LandingView from "./views/LandingView";
+import ImmersiveReader from "./views/ImmersiveReader";
 import {
   getTheme,
   isAdmin,
@@ -31,7 +25,7 @@ import {
   resetToPublished,
   setTheme,
 } from "./lib/store";
-import { TYPE_COVER, emptyDraft, HERO_LINES } from "./lib/constants";
+import { emptyDraft } from "./lib/constants";
 import { entryUrl, FONT_KEY, loadFontScale } from "./lib/utils";
 import { useSenandika } from "./hooks/useSenandika";
 
@@ -320,67 +314,7 @@ export default function App() {
 
   if (view === "baca" && active && immersive) {
     return (
-      <div className="min-h-screen" style={{ background: "var(--bg)" }}>
-        <ReadingProgress />
-        {theme === "dark" && <div className="stars" aria-hidden="true" />}
-        <div className="no-print mx-auto flex max-w-2xl items-center justify-between gap-2 px-5 py-4">
-          <IconBtn label="Kembali" onClick={() => setImmersive(false)}>
-            {strokeIcon("M19 12H5M12 19l-7-7 7-7")}
-          </IconBtn>
-          <span className="flex items-center gap-2" role="group" aria-label="Ukuran huruf">
-            <IconBtn label="Perkecil huruf" onClick={() => changeFontScale(-1)}>
-              <span className="font-semibold" style={{ fontSize: "11px" }}>A</span>
-            </IconBtn>
-            <IconBtn label="Perbesar huruf" onClick={() => changeFontScale(1)}>
-              <span className="font-semibold" style={{ fontSize: "15px" }}>A</span>
-            </IconBtn>
-          </span>
-          <span className="font-display text-sm opacity-70">
-            Senandika<span style={{ color: "var(--accent)" }}>.</span>
-          </span>
-        </div>
-        <article key={active.id} className="fade-in mx-auto max-w-2xl px-5 pb-20 pt-4">
-          <h1 className="font-display mt-3 text-center text-4xl font-medium md:text-5xl">
-            {active.title || "Tanpa judul"}
-          </h1>
-          <p className="mt-3 text-center text-sm opacity-60">
-            {new Date(active.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
-            {" · "}
-            {Math.max(1, Math.round((active.content.trim() ? active.content.trim().split(/\s+/).length : 0) / 200))} menit baca
-          </p>
-          <div className="divider-orn my-8" aria-hidden="true"><span>✦</span></div>
-          <div className="prose-read dropcap whitespace-pre-wrap" dir="auto" style={proseStyle}>{active.content}</div>
-          <div className="divider-orn my-8" aria-hidden="true"><span>✦</span></div>
-          <div className="no-print flex justify-center gap-2">
-            <SharePanel entry={active} url={entryUrl(active.id)} icon />
-            <IconBtn label="Jadikan gambar" onClick={() => setQuoteFor(active)}>
-              {strokeIcon("M3 7h18v12H3zM9 11a1.6 1.6 0 1 0 0 0M3 17l5-4 4 3 4-4 5 5")}
-            </IconBtn>
-            <IconBtn label={speakingId === active.id ? "Hentikan" : "Dengarkan"} onClick={() => speak(active)}>
-              {speakingId === active.id ? (
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />
-                </svg>
-              ) : (
-                strokeIcon("M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14")
-              )}
-            </IconBtn>
-          </div>
-          <nav className="no-print mt-10 flex items-center justify-between gap-3 text-sm" aria-label="Tulisan lain">
-            {newerEntry ? (
-              <button onClick={() => openEntry(newerEntry.id, true)} className="btn-ghost px-4 py-2">
-                ← Lebih baru
-              </button>
-            ) : <span />}
-            {olderEntry ? (
-              <button onClick={() => openEntry(olderEntry.id, true)} className="btn-ghost px-4 py-2">
-                Lebih lama →
-              </button>
-            ) : <span />}
-          </nav>
-        </article>
-        {quoteFor && <QuoteCardModal entry={quoteFor} onClose={() => setQuoteFor(null)} />}
-      </div>
+      <ImmersiveReader theme={theme} setImmersive={setImmersive} changeFontScale={changeFontScale} active={active} proseStyle={proseStyle} entryUrl={entryUrl} setQuoteFor={setQuoteFor} speakingId={speakingId} speak={speak} openEntry={openEntry} newerEntry={newerEntry} olderEntry={olderEntry} quoteFor={quoteFor} />
     );
   }
 
@@ -397,48 +331,7 @@ export default function App() {
       />
 
       {view === "landing" ? (
-          <main className="pb-24 md:pb-8">
-            <LandingHeader go={setView} lines={marqueeLines} headLines={HERO_LINES} />
-            {padaHariIni.length > 0 && (
-              <div className="mx-auto max-w-3xl bg-white px-4 py-14">
-                <p className="eyebrow text-center">Pada hari ini</p>
-                <h2 className="font-display mt-1 text-center text-2xl font-medium md:text-3xl">
-                  Tahun-tahun lalu
-                </h2>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {padaHariIni.map((e) => {
-                    const years = new Date().getFullYear() - new Date(e.createdAt).getFullYear();
-                    return (
-                      <button key={e.id} onClick={() => openEntry(e.id)} className="card card-lift flex items-center gap-3 p-3 text-left">
-                        {e.cover ? (
-                          <img
-                            src={`${import.meta.env.BASE_URL}${e.cover}`}
-                            alt=""
-                            loading="lazy"
-                            className="h-14 w-14 flex-none rounded-xl object-cover"
-                          />
-                        ) : (
-                          <span className="mono-thumb" style={{ background: TYPE_COVER[e.type] }} aria-hidden="true">
-                            {(e.title || "S").charAt(0)}
-                          </span>
-                        )}
-                        <span>
-                          <span className="font-display block leading-snug">{e.title || "Tanpa judul"}</span>
-                          <span className="text-xs opacity-60">
-                            {years} tahun lalu · {new Date(e.createdAt).getFullYear()}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-            <LandingFeatures go={setView} />
-            <LandingHowItWorks go={setView} />
-            <LandingQuotes entries={entries} onOpen={(id) => openEntry(id)} />
-            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
-          </main>
+          <LandingView setView={setView} marqueeLines={marqueeLines} padaHariIni={padaHariIni} entries={entries} openEntry={openEntry} />
         ) : (
           <main className="mx-auto max-w-5xl px-4 pb-28 pt-8 md:pb-16">
         {view === "dashboard" && <DashboardView admin={admin} openNew={openNew} entries={entries} openEntry={openEntry} memories={memories} kapsulInfo={kapsulInfo} setView={setView} />}
