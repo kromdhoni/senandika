@@ -1,15 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  BookOpen,
-  Feather,
-  Flame,
-  HeartHandshake,
-  Lock,
-  MailOpen,
-  Search,
-  StickyNote,
-} from "lucide-react";
+import { Lock, MailOpen, Search } from "lucide-react";
 import {
   ENTRY_TYPES,
   RECIPIENTS,
@@ -37,86 +28,21 @@ import {
   isAdmin,
   load,
   resetToPublished,
-  save,
   setTheme,
   toPublishedTs,
   uid,
 } from "./lib/store";
-
-const TYPE_ICON = {
-  LETTER: MailOpen,
-  JOURNAL: BookOpen,
-  MEMORY: HeartHandshake,
-  PRAYER: Flame,
-  POEM: Feather,
-  NOTE: StickyNote,
-} as const;
-
-const TYPE_COVER: Record<EntryType, string> = {
-  LETTER: "linear-gradient(120deg, #2e86c1, #1a5276)",
-  JOURNAL: "linear-gradient(120deg, #5dade2, #2e86c1)",
-  MEMORY: "linear-gradient(120deg, #1a5276, #0e3a53)",
-  PRAYER: "linear-gradient(120deg, #85c1e9, #2e86c1)",
-  POEM: "linear-gradient(120deg, #2e86c1, #7fb3d5)",
-  NOTE: "linear-gradient(120deg, #a9cce3, #5499c7)",
-};
-
-const HERO_LINES = [
-  "Ada kata yang belum sempat terucap.",
-  "Beberapa cukup dituliskan agar tidak hilang.",
-  "Simpan yang tak ingin dilupakan.",
-];
-
-function todayLocal() {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d;
-}
-
-function isCapsuleOpen(k: Capsule) {
-  return new Date(`${k.openDate}T00:00:00`) <= todayLocal();
-}
-
-function daysUntilOpen(k: Capsule) {
-  return Math.ceil((new Date(`${k.openDate}T00:00:00`).getTime() - todayLocal().getTime()) / 86400000);
-}
-
-function formatDateLong(iso: string) {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
-}
-
-const emptyDraft = (): Entry => ({
-  id: uid("e"),
-  title: "",
-  content: "",
-  recipient: "Ibu",
-  type: "LETTER",
-  mood: "",
-  tags: [],
-  isFavorite: false,
-  isPrivate: true,
-  status: "draft",
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
-});
-
-function useSenandika() {
-  const initial = useMemo(load, []);
-  const [entries, setEntries] = useState<Entry[]>(initial.entries);
-  const [memories, setMemories] = useState<Memory[]>(initial.memories);
-  const [capsules, setCapsules] = useState<Capsule[]>(initial.capsules);
-  useEffect(() => {
-    save({ entries, memories, capsules });
-  }, [entries, memories, capsules]);
-  return { entries, setEntries, memories, setMemories, capsules, setCapsules };
-}
-
-const FONT_KEY = "senandika.fontscale";
-
-function loadFontScale() {
-  const v = Number(localStorage.getItem(FONT_KEY));
-  return Number.isFinite(v) ? Math.min(2, Math.max(-1, v)) : 0;
-}
+import { TYPE_COVER, TYPE_ICON, emptyDraft, HERO_LINES } from "./lib/constants";
+import {
+  daysUntilOpen,
+  entryUrl,
+  formatDateLong,
+  FONT_KEY,
+  isCapsuleOpen,
+  loadFontScale,
+  todayLocal,
+} from "./lib/utils";
+import { useSenandika } from "./hooks/useSenandika";
 
 export default function App() {
   const { entries, setEntries, memories, setMemories, capsules, setCapsules } = useSenandika();
@@ -269,10 +195,6 @@ export default function App() {
     setEntries(fresh.entries);
     setMemories(fresh.memories);
     setCapsules(fresh.capsules);
-  }
-
-  function entryUrl(id: string) {
-    return `${window.location.origin}${import.meta.env.BASE_URL}baca/${id}/`;
   }
 
   function openEntry(id: string, full = false) {
