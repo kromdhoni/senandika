@@ -20,7 +20,7 @@ for m in pattern.finditer(src):
     desc = " / ".join(lines[:3])[:170]
     entries.append({"id": eid, "title": title, "desc": desc, "cover": cover})
 
-assert len(entries) >= 43, "ketemu %d" % len(entries)
+assert entries, "tidak ada entri terparse dari published.ts"
 
 
 def esc(s):
@@ -66,4 +66,4 @@ for e in entries:
     os.makedirs(d, exist_ok=True)
     io.open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="").write(html)
 
-print("43 halaman share ok")
+print("%d halaman share ok" % len(entries))
