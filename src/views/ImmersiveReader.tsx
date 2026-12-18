@@ -1,5 +1,6 @@
 import type { Entry } from "../types";
-import { IconBtn, strokeIcon } from "../components/IconBtn";
+import { IconBtn } from "../components/IconBtn";
+import { strokeIcon } from "../components/strokeIcon";
 import QuoteCardModal from "../components/QuoteCard";
 import ReadingProgress from "../components/ReadingProgress";
 import SharePanel from "../components/SharePanel";

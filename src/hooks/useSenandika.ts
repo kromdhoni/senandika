@@ -8,7 +8,7 @@ import { load, save } from "../lib/store";
  * menyimpan kembali setiap ada perubahan.
  */
 export function useSenandika() {
-  const initial = useMemo(load, []);
+  const initial = useMemo(() => load(), []);
   const [entries, setEntries] = useState<Entry[]>(initial.entries);
   const [memories, setMemories] = useState<Memory[]>(initial.memories);
   const [capsules, setCapsules] = useState<Capsule[]>(initial.capsules);

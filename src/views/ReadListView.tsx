@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import type { Entry, View } from "../types";
-import { IconBtn, strokeIcon } from "../components/IconBtn";
+import { IconBtn } from "../components/IconBtn";
+import { strokeIcon } from "../components/strokeIcon";
 import { TYPE_COVER, TYPE_ICON } from "../lib/constants";
 import PageHero from "../components/PageHero";
 import LandingFooter from "../components/landing/LandingFooter";

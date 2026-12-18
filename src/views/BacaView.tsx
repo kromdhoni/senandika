@@ -1,5 +1,6 @@
 import type { Entry, View } from "../types";
-import { IconBtn, strokeIcon } from "../components/IconBtn";
+import { IconBtn } from "../components/IconBtn";
+import { strokeIcon } from "../components/strokeIcon";
 import ReadingProgress from "../components/ReadingProgress";
 import SharePanel from "../components/SharePanel";
 import { TYPE_COVER } from "../lib/constants";

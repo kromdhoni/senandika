@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import type { Entry } from "../types";
-import { IconBtn, strokeIcon } from "./IconBtn";
+import { IconBtn } from "./IconBtn";
+import { strokeIcon } from "./strokeIcon";
 
 export default function BookView({
   list,
