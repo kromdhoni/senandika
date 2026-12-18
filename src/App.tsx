@@ -22,11 +22,15 @@ import QuoteCardModal from "./components/QuoteCard";
 import ReadingProgress from "./components/ReadingProgress";
 import SharePanel from "./components/SharePanel";
 import AdminLogin from "./components/AdminLogin";
-import BookView from "./components/BookView";
 import CapsuleForm from "./components/CapsuleForm";
 import MemoryForm from "./components/MemoryForm";
-import TimelineList from "./components/TimelineList";
 import WriteSheet from "./components/WriteSheet";
+import BukuView from "./views/BukuView";
+import DashboardView from "./views/DashboardView";
+import TimelineView from "./views/TimelineView";
+import TentangView from "./views/TentangView";
+import WriteGateView from "./views/WriteGateView";
+import BacaNotFoundView from "./views/BacaNotFoundView";
 import {
   adminLogout,
   download,
@@ -454,53 +458,7 @@ export default function App() {
           </main>
         ) : (
           <main className="mx-auto max-w-5xl px-4 pb-28 pt-8 md:pb-16">
-            {view === "dashboard" && (
-          <section className="fade-in mx-auto max-w-3xl">
-            <p className="eyebrow">Beranda</p>
-            <h2 className="font-display mt-2 text-3xl font-medium md:text-4xl">
-              {admin ? "Selamat datang kembali." : "Selamat datang di Senandika."}
-            </h2>
-            <p className="mt-2 opacity-75">
-              {admin ? "Hari ini, apa yang ingin kamu ceritakan?" : "Kumpulan tulisan dan kenangan pilihan pemilik rumah ini."}
-            </p>
-            {admin && <button onClick={() => openNew()} className="btn-primary mt-5">+ Tulis Senandika</button>}
-            <div className="card card-lift mt-8 p-6">
-              <h3 className="eyebrow">Senandika terbaru</h3>
-              {entries[0] ? (
-                <button
-                  className="mt-3 block w-full text-left"
-                  onClick={() => openEntry(entries[0].id)}
-                >
-                  <span className="font-display text-2xl">“{entries[0].title || "Tanpa judul"}”</span>
-                  <span className="mt-2 block text-sm opacity-70">
-                    {new Date(entries[0].updatedAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
-                  </span>
-                </button>
-              ) : (
-                <p className="mt-2 opacity-70">Belum ada cerita di sini.</p>
-              )}
-            </div>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <button onClick={() => setView("kenangan")} className="card card-lift p-6 text-left">
-                <h3 className="eyebrow">Kenangan</h3>
-                <p className="font-display mt-2 text-3xl">{memories.length} <span className="text-lg opacity-60">cerita</span></p>
-              </button>
-              <button onClick={() => setView("kapsul")} className="card card-lift p-6 text-left">
-                <h3 className="eyebrow">Kapsul waktu</h3>
-                <p className="font-display mt-2 text-2xl">
-                  {kapsulInfo.locked > 0
-                    ? `${kapsulInfo.locked} pesan terkunci`
-                    : "Belum ada pesan untuk masa depan"}
-                </p>
-                <p className="mt-1 text-sm opacity-70">
-                  {kapsulInfo.next
-                    ? `Dibuka berikutnya: ${new Date(`${kapsulInfo.next.openDate}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}`
-                    : "Tulis pesan untuk dirimu di masa depan."}
-                </p>
-              </button>
-            </div>
-          </section>
-        )}
+        {view === "dashboard" && <DashboardView admin={admin} openNew={openNew} entries={entries} openEntry={openEntry} memories={memories} kapsulInfo={kapsulInfo} setView={setView} />}
 
         {(view === "senandika" || view === "favorit") && (
           <>
@@ -597,29 +555,9 @@ export default function App() {
             </>
         )}
 
-        {view === "buku" && (
-          <>
-          <section className="fade-in mx-auto w-full max-w-4xl">
-            <BookView
-              list={bookList}
-              idx={bookIdx}
-              dir={bookDir}
-              onPrev={() => bookGo(-1)}
-              onNext={() => bookGo(1)}
-              onClose={() => setView("senandika")}
-            />
-          </section>
-          <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
-          </>
-        )}
+        {view === "buku" && <BukuView bookList={bookList} bookIdx={bookIdx} bookDir={bookDir} bookGo={bookGo} setView={setView} />}
 
-        {view === "tulis" && !admin && (
-          <section className="fade-in mx-auto max-w-xl text-center">
-            <p className="font-display text-2xl">Ruang menulis hanya untuk admin.</p>
-            <p className="mt-2 text-sm opacity-70">Masuk sebagai admin untuk menulis di Senandika.</p>
-            <button onClick={() => setView("pengaturan")} className="btn-primary mt-5">Ke halaman admin</button>
-          </section>
-        )}
+        {view === "tulis" && !admin && <WriteGateView setView={setView} />}
 
         {view === "tulis" && admin && (
           <section className="fade-in mx-auto max-w-3xl">
@@ -778,13 +716,7 @@ export default function App() {
           </article>
         )}
 
-        {view === "baca" && !active && (
-          <section className="fade-in mx-auto max-w-xl py-16 text-center">
-            <p className="font-display text-2xl">Tulisan tidak ditemukan.</p>
-            <p className="mt-2 text-sm opacity-70">Mungkin tautannya sudah berubah. Mari kembali membaca yang lain.</p>
-            <button onClick={() => setView("senandika")} className="btn-primary mt-5">Lihat Koleksi</button>
-          </section>
-        )}
+        {view === "baca" && !active && <BacaNotFoundView setView={setView} />}
 
         {view === "kenangan" && (
           <>
@@ -837,24 +769,7 @@ export default function App() {
             </>
         )}
 
-        {view === "timeline" && (
-          <>
-          <section className="fade-in mx-auto max-w-5xl">
-            <PageHero
-              tone="dark"
-              pill="Jejak waktu"
-              title={<>Linimasa <em className="font-playfair italic opacity-60">cerita</em></>}
-              sub="Perjalanan cerita berdasarkan waktu."
-            />
-            <div className="band mt-6 p-4 sm:p-6">
-            <div className="mx-auto max-w-2xl">
-            <TimelineList entries={entries} onOpen={(id) => openEntry(id)} />
-            </div>
-            </div>
-          </section>
-            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
-            </>
-        )}
+        {view === "timeline" && <TimelineView entries={entries} openEntry={openEntry} setView={setView} />}
 
         {view === "kapsul" && (
           <>
@@ -912,38 +827,7 @@ export default function App() {
             </>
         )}
 
-        {view === "tentang" && (
-          <section className="fade-in mx-auto max-w-3xl">
-            <p className="eyebrow">Tentang</p>
-            <h2 className="font-display mt-1 text-3xl font-medium md:text-4xl">Senandika.</h2>
-            <p className="font-quote mt-4 text-2xl italic opacity-90">
-              Tempat kata-kata yang tak sempat terucap menemukan rumah.
-            </p>
-            <div className="prose-read mt-6 space-y-4 text-[1rem] opacity-85">
-              <p>
-                Senandika adalah ruang personal untuk menulis surat, menyimpan kenangan,
-                dan mengabadikan kata-kata yang ingin disampaikan kepada orang-orang tercinta,
-                bahkan yang tak sempat dikatakan.
-              </p>
-              <p>
-                Menulis yang tak sempat dikatakan. Menyimpan yang tak ingin dilupakan.
-                Karena beberapa perasaan terlalu berarti untuk dibiarkan hilang bersama waktu.
-              </p>
-            </div>
-            <div className="divider-orn my-8" aria-hidden="true"><span>✦</span></div>
-            <h3 className="font-display text-2xl">Cara membaca</h3>
-            <ol className="mt-3 list-decimal space-y-2 pl-6 text-sm opacity-85">
-              <li>Buka <strong>Koleksi</strong> untuk menjelajah semua tulisan, atau <strong>Timeline</strong> untuk menelusuri per waktu.</li>
-              <li>Ketuk tulisan untuk membaca dengan tenang. Tombol <strong>Layar penuh</strong> menyembunyikan semuanya kecuali kata-katanya.</li>
-              <li>Tombol <strong>Bagikan</strong> menyalin tautan yang langsung membuka tulisan itu.</li>
-              <li>Tandai favorit untuk menyimpan yang paling berarti di perambanmu.</li>
-            </ol>
-            <p className="mt-8 text-xs opacity-50">
-              Ditata dengan Playfair Display, Cormorant Garamond, Amiri, dan Inter.
-              Foto sampul dari Pixabay. Diterbitkan sebagai situs statis. Tulisan pribadi bukan produk untuk dijual.
-            </p>
-          </section>
-        )}
+        {view === "tentang" && <TentangView />}
 
         {view === "pengaturan" && (
           <section className="fade-in mx-auto max-w-3xl">
