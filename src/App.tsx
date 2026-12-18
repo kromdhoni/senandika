@@ -21,11 +21,11 @@ import {
   type View,
 } from "./types";
 import { GAYA_PUISI } from "./data/gaya";
-import FinsycFeatures from "./components/landing/FinsycFeatures";
-import FinsycFooter from "./components/landing/FinsycFooter";
-import FinsycHeader from "./components/landing/FinsycHeader";
-import FinsycHowItWorks from "./components/landing/FinsycHowItWorks";
-import FinsycQuotes from "./components/landing/FinsycQuotes";
+import LandingFeatures from "./components/landing/LandingFeatures";
+import LandingFooter from "./components/landing/LandingFooter";
+import LandingHeader from "./components/landing/LandingHeader";
+import LandingHowItWorks from "./components/landing/LandingHowItWorks";
+import LandingQuotes from "./components/landing/LandingQuotes";
 import PageBackdrop from "./components/PageBackdrop";
 import PageHero from "./components/PageHero";
 import SiteHeader from "./components/landing/SiteHeader";
@@ -485,7 +485,7 @@ export default function App() {
 
       {view === "landing" ? (
           <main className="pb-24 md:pb-8">
-            <FinsycHeader go={setView} lines={marqueeLines} headLines={HERO_LINES} />
+            <LandingHeader go={setView} lines={marqueeLines} headLines={HERO_LINES} />
             {padaHariIni.length > 0 && (
               <div className="mx-auto max-w-3xl bg-white px-4 py-14">
                 <p className="eyebrow text-center">Pada hari ini</p>
@@ -521,10 +521,10 @@ export default function App() {
                 </div>
               </div>
             )}
-            <FinsycFeatures go={setView} />
-            <FinsycHowItWorks go={setView} />
-            <FinsycQuotes entries={entries} onOpen={(id) => openEntry(id)} />
-            <FinsycFooter go={setView} onAdmin={() => setView("pengaturan")} />
+            <LandingFeatures go={setView} />
+            <LandingHowItWorks go={setView} />
+            <LandingQuotes entries={entries} onOpen={(id) => openEntry(id)} />
+            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
           </main>
         ) : (
           <main className="mx-auto max-w-5xl px-4 pb-28 pt-8 md:pb-16">
@@ -667,7 +667,7 @@ export default function App() {
             </div>
             </div>
           </section>
-            <FinsycFooter go={setView} onAdmin={() => setView("pengaturan")} />
+            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
             </>
         )}
 
@@ -683,7 +683,7 @@ export default function App() {
               onClose={() => setView("senandika")}
             />
           </section>
-          <FinsycFooter go={setView} onAdmin={() => setView("pengaturan")} />
+          <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
           </>
         )}
 
@@ -907,7 +907,7 @@ export default function App() {
             </div>
             </div>
           </section>
-            <FinsycFooter go={setView} onAdmin={() => setView("pengaturan")} />
+            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
             </>
         )}
 
@@ -926,7 +926,7 @@ export default function App() {
             </div>
             </div>
           </section>
-            <FinsycFooter go={setView} onAdmin={() => setView("pengaturan")} />
+            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
             </>
         )}
 
@@ -982,7 +982,7 @@ export default function App() {
               )}
             </div>
           </section>
-            <FinsycFooter go={setView} onAdmin={() => setView("pengaturan")} />
+            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
             </>
         )}
 

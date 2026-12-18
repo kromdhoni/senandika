@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import type { Entry } from "../../types";
 
-export default function FinsycQuotes({
+export default function LandingQuotes({
   entries,
   onOpen,
 }: {

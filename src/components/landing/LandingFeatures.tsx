@@ -39,7 +39,7 @@ const CARDS: {
   },
 ];
 
-export default function FinsycFeatures({ go }: { go: (v: View) => void }) {
+export default function LandingFeatures({ go }: { go: (v: View) => void }) {
   const base = import.meta.env.BASE_URL;
   return (
     <section className="w-full bg-white py-20 lg:py-28">

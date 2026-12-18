@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { View } from "../../types";
 
-export default function FinsycFooter({
+export default function LandingFooter({
   go,
   onAdmin,
 }: {

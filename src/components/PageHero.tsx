@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 
-/** Kepala halaman ala bahasa Finsyc: pil + judul besar + sub. */
+/** Kepala halaman hero: pil + judul besar + sub. */
 export default function PageHero({
   pill,
   title,

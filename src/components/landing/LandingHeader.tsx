@@ -4,7 +4,7 @@ import NightMedia from "../NightMedia";
 import Typewriter from "../Typewriter";
 import type { View } from "../../types";
 
-export default function FinsycHeader({
+export default function LandingHeader({
   go,
   lines,
   headLines,

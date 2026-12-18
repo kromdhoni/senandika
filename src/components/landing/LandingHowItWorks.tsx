@@ -63,7 +63,7 @@ const STEPS: Step[] = [
   },
 ];
 
-export default function FinsycHowItWorks({ go }: { go: (v: View) => void }) {
+export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
   const [activeTab, setActiveTab] = useState(1);
   const base = import.meta.env.BASE_URL;
   const active = STEPS.find((s) => s.id === activeTab) ?? STEPS[0];
