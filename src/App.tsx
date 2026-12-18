@@ -1,29 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Lock, MailOpen, Search } from "lucide-react";
-import {
-  ENTRY_TYPES,
-  RECIPIENTS,
-  type Entry,
-  type EntryType,
-  type Recipient,
-  type View,
-} from "./types";
-import { GAYA_PUISI } from "./data/gaya";
+import { type Entry, type EntryType, type View } from "./types";
 import LandingFeatures from "./components/landing/LandingFeatures";
 import LandingFooter from "./components/landing/LandingFooter";
 import LandingHeader from "./components/landing/LandingHeader";
 import LandingHowItWorks from "./components/landing/LandingHowItWorks";
 import LandingQuotes from "./components/landing/LandingQuotes";
 import PageBackdrop from "./components/PageBackdrop";
-import PageHero from "./components/PageHero";
 import SiteHeader from "./components/landing/SiteHeader";
 import { IconBtn, strokeIcon } from "./components/IconBtn";
 import QuoteCardModal from "./components/QuoteCard";
 import ReadingProgress from "./components/ReadingProgress";
 import SharePanel from "./components/SharePanel";
-import AdminLogin from "./components/AdminLogin";
-import CapsuleForm from "./components/CapsuleForm";
-import MemoryForm from "./components/MemoryForm";
 import WriteSheet from "./components/WriteSheet";
 import BukuView from "./views/BukuView";
 import DashboardView from "./views/DashboardView";
@@ -31,25 +18,21 @@ import TimelineView from "./views/TimelineView";
 import TentangView from "./views/TentangView";
 import WriteGateView from "./views/WriteGateView";
 import BacaNotFoundView from "./views/BacaNotFoundView";
+import ReadListView from "./views/ReadListView";
+import WriteView from "./views/WriteView";
+import BacaView from "./views/BacaView";
+import KenanganView from "./views/KenanganView";
+import KapsulView from "./views/KapsulView";
+import PengaturanView from "./views/PengaturanView";
 import {
-  adminLogout,
-  download,
   getTheme,
   isAdmin,
   load,
   resetToPublished,
   setTheme,
-  toPublishedTs,
 } from "./lib/store";
-import { TYPE_COVER, TYPE_ICON, emptyDraft, HERO_LINES } from "./lib/constants";
-import {
-  daysUntilOpen,
-  entryUrl,
-  formatDateLong,
-  FONT_KEY,
-  isCapsuleOpen,
-  loadFontScale,
-} from "./lib/utils";
+import { TYPE_COVER, emptyDraft, HERO_LINES } from "./lib/constants";
+import { entryUrl, FONT_KEY, loadFontScale } from "./lib/utils";
 import { useSenandika } from "./hooks/useSenandika";
 
 export default function App() {
@@ -460,462 +443,27 @@ export default function App() {
           <main className="mx-auto max-w-5xl px-4 pb-28 pt-8 md:pb-16">
         {view === "dashboard" && <DashboardView admin={admin} openNew={openNew} entries={entries} openEntry={openEntry} memories={memories} kapsulInfo={kapsulInfo} setView={setView} />}
 
-        {(view === "senandika" || view === "favorit") && (
-          <>
-          <section className="fade-in mx-auto max-w-5xl">
-            <PageHero
-              tone="dark"
-              pill={view === "favorit" ? "Penanda pribadi" : "Senandika"}
-              title={
-                view === "favorit" ? (
-                  <>Favorit <em className="font-playfair italic opacity-60">pilihan</em></>
-                ) : (
-                  <>Koleksi <em className="font-playfair italic opacity-60">tulisan</em></>
-                )
-              }
-              sub={
-                view === "favorit"
-                  ? "Tulisan yang kamu tandai di peramban ini."
-                  : "Cari cerita, kenangan, atau kata yang pernah tertulis di sini."
-              }
-            />
-            {admin && view !== "favorit" && (
-              <div className="mt-4 text-center">
-                <button onClick={() => openNew()} className="btn-primary px-5 py-2 text-sm">+ Tulis</button>
-              </div>
-            )}
-            <div className="band mt-6 p-4 sm:p-6">
-            <div className="searchbar">
-              <Search className="h-5 w-5 flex-none opacity-50" aria-hidden="true" />
-              <input
-                className="searchinput"
-                placeholder='Cari "ibu"'
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                aria-label="Pencarian tulisan"
-              />
-              <IconBtn label="Kocok: buka tulisan acak" onClick={shuffle}>
-                {strokeIcon("M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5")}
-              </IconBtn>
-              <IconBtn label="Mode buku" onClick={openBook}>
-                {strokeIcon("M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z")}
-              </IconBtn>
-            </div>
-            <div className="stagger mt-6 grid gap-4 sm:grid-cols-2">
-              {(view === "favorit" ? favList : filtered).map((e, i) => {
-                const featured = i === 0;
-                const limit = featured ? 200 : 120;
-                const Icon = TYPE_ICON[e.type];
-                return (
-                <article key={e.id} className={`card card-lift overflow-hidden${featured ? " sm:col-span-2" : ""}`} style={{ ["--i" as string]: Math.min(i, 6) }}>
-                  {e.cover ? (
-                    <img
-                      src={`${import.meta.env.BASE_URL}${e.cover}`}
-                      alt=""
-                      loading="lazy"
-                      className={featured ? "h-56 w-full object-cover transition-transform duration-700 hover:scale-[1.03] sm:h-72" : "h-36 w-full object-cover transition-transform duration-700 hover:scale-[1.04]"}
-                    />
-                  ) : (
-                    <div className="cover-band" style={{ background: TYPE_COVER[e.type] }} aria-hidden="true" />
-                  )}
-                  <div className={featured ? "p-6 md:p-8" : "p-5"}>
-                  <span className="sheet-icon mb-4" aria-hidden="true">
-                    <Icon className="h-5 w-5" strokeWidth={2} />
-                  </span>
-                  <button className="block w-full text-left" onClick={() => openEntry(e.id)}>
-                    <span className={featured ? "font-onest mt-1 block text-2xl font-semibold tracking-[-0.8px] md:text-3xl" : "font-onest mt-1 block text-xl font-semibold tracking-[-0.8px]"}>{e.title || "Tanpa judul"}</span>
-                    <span className="mt-1 block text-sm opacity-70">{e.content.slice(0, limit)}{e.content.length > limit ? "…" : ""}</span>
-                    {admin && e.status === "draft" && (
-                      <span className="chip mt-2">Draft · tersimpan otomatis</span>
-                    )}
-                  </button>
-                  <div className="mt-3 flex gap-2 text-sm">
-                    <button onClick={() => toggleFav(e.id)} className="btn-mini" aria-label="Tandai favorit">
-                      {e.isFavorite ? "★ Favorit" : "☆ Tandai"}
-                    </button>
-                    {admin && <button onClick={() => openEdit(e)} className="btn-mini">Ubah</button>}
-                  </div>
-                  </div>
-                </article>
-                );
-              })}
-              {(view === "favorit" ? favList : filtered).length === 0 && (
-                <div className="card p-8 text-center">
-                  <p className="font-display text-xl">Belum ada cerita di sini.</p>
-                  <p className="mt-1 text-sm opacity-70">
-                    {admin ? "Mungkin ada sesuatu yang ingin kamu tuliskan hari ini." : "Koleksi ini masih disiapkan pemiliknya. Kembali lagi nanti."}
-                  </p>
-                  {admin && <button onClick={() => openNew()} className="btn-primary mt-4">Mulai Menulis</button>}
-                </div>
-              )}
-            </div>
-            </div>
-          </section>
-            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
-            </>
-        )}
+        {(view === "senandika" || view === "favorit") && <ReadListView view={view} admin={admin} query={query} setQuery={setQuery} favList={favList} filtered={filtered} openEntry={openEntry} toggleFav={toggleFav} openEdit={openEdit} openNew={openNew} shuffle={shuffle} openBook={openBook} setView={setView} />}
 
         {view === "buku" && <BukuView bookList={bookList} bookIdx={bookIdx} bookDir={bookDir} bookGo={bookGo} setView={setView} />}
 
         {view === "tulis" && !admin && <WriteGateView setView={setView} />}
 
-        {view === "tulis" && admin && (
-          <section className="fade-in mx-auto max-w-3xl">
-            <p className="text-sm opacity-60" role="status">
-              {saveState === "saving" ? "Menyimpan…" : saveState === "saved" ? "Tersimpan. Tulisan ini masih menjadi rahasia kecilmu." : "Tuliskan apa yang ingin kamu katakan."}
-            </p>
-            <input
-              className="font-display input mt-3 !border-0 !bg-transparent px-0 text-3xl font-medium"
-              placeholder="Judul tulisan…"
-              value={draft.title}
-              onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-              aria-label="Judul"
-            />
-            <div className="mt-2 grid gap-3 sm:grid-cols-2">
-              <label className="text-sm">Penerima
-                <select className="input mt-1" value={draft.recipient} onChange={(e) => setDraft({ ...draft, recipient: e.target.value as Recipient })}>
-                  {RECIPIENTS.map((r) => <option key={r} value={r}>{r}</option>)}
-                </select>
-              </label>
-              <label className="text-sm">Jenis
-                <select className="input mt-1" value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value as EntryType })}>
-                  {ENTRY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
-                </select>
-              </label>
-            </div>
-            <div className="mt-4 flex items-center justify-between text-sm opacity-70">
-              <span>{draftStats.words} kata · {draftStats.lines} baris</span>
-              <button onClick={() => setPreview((p) => !p)} className="underline underline-offset-4">
-                {preview ? "Lanjut menulis" : "Pratinjau"}
-              </button>
-            </div>
-            {preview ? (
-              <div className="card prose-read mt-4 min-h-[320px] whitespace-pre-wrap p-6" dir="auto">
-                {draft.title && <p className="font-display mb-4 text-2xl">{draft.title}</p>}
-                {draft.content || "Belum ada tulisan."}
-              </div>
-            ) : (
-            <textarea
-              className="input prose-read mt-4 min-h-[320px]"
-              placeholder={draft.type === "POEM" ? "tulis dengan huruf kecil…\nbiarkan satu kata berat\nberdiri sendiri." : "Tuliskan di sini…"}
-              value={draft.content}
-              onChange={(e) => setDraft({ ...draft, content: e.target.value })}
-              aria-label="Isi tulisan"
-            />
-            )}
-            {draft.type === "POEM" && (
-              <details className="card mt-3 p-5 text-sm">
-                <summary className="font-display cursor-pointer text-lg">{GAYA_PUISI.judul} · referensi gayamu</summary>
-                <p className="mt-2 opacity-75">{GAYA_PUISI.ringkasan}</p>
-                <ul className="mt-3 list-disc space-y-1 pl-5 opacity-85">
-                  {GAYA_PUISI.ciri.map((c) => <li key={c}>{c}</li>)}
-                </ul>
-                <p className="mt-3 font-semibold">Anjuran</p>
-                <ul className="mt-1 list-disc space-y-1 pl-5 opacity-85">
-                  {GAYA_PUISI.anjuran.map((a) => <li key={a}>{a}</li>)}
-                </ul>
-                <p className="mt-3 font-semibold">Hindari</p>
-                <ul className="mt-1 list-disc space-y-1 pl-5 opacity-85">
-                  {GAYA_PUISI.hindari.map((h) => <li key={h}>{h}</li>)}
-                </ul>
-              </details>
-            )}
-            <input
-              className="input mt-3"
-              placeholder="Tag, pisahkan dengan koma. Contoh: rumah, rindu"
-              value={draft.tags.join(", ")}
-              onChange={(e) => setDraft({ ...draft, tags: e.target.value.split(",").map((t) => t.trim()).filter(Boolean) })}
-              aria-label="Tag"
-            />
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button onClick={finishWriting} className="btn-primary" disabled={!draft.title.trim() && !draft.content.trim()}>
-                Simpan
-              </button>
-              <button onClick={() => setView("senandika")} className="btn-ghost">Kembali</button>
-            </div>
-          </section>
-        )}
+        {view === "tulis" && admin && <WriteView saveState={saveState} draft={draft} setDraft={setDraft} draftStats={draftStats} preview={preview} setPreview={setPreview} finishWriting={finishWriting} setView={setView} />}
 
-        {view === "baca" && active && (
-          <article className="fade-in mx-auto max-w-3xl">
-            <ReadingProgress />
-            {theme === "dark" && <div className="stars" aria-hidden="true" />}
-            <div className="no-print mb-4">
-              <IconBtn label="Kembali ke Koleksi" onClick={() => setView("senandika")}>
-                {strokeIcon("M19 12H5M12 19l-7-7 7-7")}
-              </IconBtn>
-            </div>
-            <h2 className="font-display mt-2 text-4xl font-medium md:text-5xl">{active.title || "Tanpa judul"}</h2>
-            <p className="mt-3 text-sm opacity-60">
-              {new Date(active.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
-              {" · "}
-              {Math.max(1, Math.round((active.content.trim() ? active.content.trim().split(/\s+/).length : 0) / 200))} menit baca
-            </p>
-            <div className="divider-orn my-6" aria-hidden="true"><span>✦</span></div>
-            <div className="prose-read dropcap whitespace-pre-wrap" dir="auto" style={proseStyle}>{active.content}</div>
-            <div className="no-print mt-8 flex flex-wrap items-center gap-2">
-              <SharePanel entry={active} url={entryUrl(active.id)} icon />
-              <IconBtn label="Jadikan gambar" onClick={() => setQuoteFor(active)}>
-                {strokeIcon("M3 7h18v12H3zM9 11a1.6 1.6 0 1 0 0 0M3 17l5-4 4 3 4-4 5 5")}
-              </IconBtn>
-              <IconBtn label={speakingId === active.id ? "Hentikan" : "Dengarkan"} onClick={() => speak(active)}>
-                {speakingId === active.id ? (
-                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />
-                  </svg>
-                ) : (
-                  strokeIcon("M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14")
-                )}
-              </IconBtn>
-              <IconBtn label="Layar penuh" onClick={() => setImmersive(true)}>
-                {strokeIcon("M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7")}
-              </IconBtn>
-              <IconBtn label="Cetak" onClick={() => window.print()}>
-                {strokeIcon("M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z")}
-              </IconBtn>
-              <span className="flex items-center gap-2" role="group" aria-label="Ukuran huruf">
-                <IconBtn label="Perkecil huruf" onClick={() => changeFontScale(-1)}>
-                  <span className="font-semibold" style={{ fontSize: "11px" }}>A</span>
-                </IconBtn>
-                <IconBtn label="Perbesar huruf" onClick={() => changeFontScale(1)}>
-                  <span className="font-semibold" style={{ fontSize: "15px" }}>A</span>
-                </IconBtn>
-              </span>
-              <IconBtn
-                label={active.isFavorite ? "Hapus dari favorit" : "Jadikan favorit"}
-                onClick={() => toggleFav(active.id)}
-                active={active.isFavorite}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill={active.isFavorite ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" />
-                </svg>
-              </IconBtn>
-              {admin && <button onClick={() => openEdit(active)} className="btn-ghost text-sm">Ubah</button>}
-              {admin && <button onClick={() => removeEntry(active.id)} className="btn-ghost text-sm">Hapus</button>}
-            </div>
-            {olderEntry && (
-              <button onClick={() => openEntry(olderEntry.id)} className="card card-lift mt-10 flex w-full items-center gap-4 overflow-hidden p-4 text-left">
-                {olderEntry.cover ? (
-                  <img
-                    src={`${import.meta.env.BASE_URL}${olderEntry.cover}`}
-                    alt=""
-                    loading="lazy"
-                    className="h-20 w-20 flex-none rounded-xl object-cover"
-                  />
-                ) : (
-                  <span className="mono-thumb" style={{ background: TYPE_COVER[olderEntry.type] }} aria-hidden="true">
-                    {(olderEntry.title || "S").charAt(0)}
-                  </span>
-                )}
-                <span>
-                  <span className="eyebrow">Lanjut membaca</span>
-                  <span className="font-onest mt-1 block text-lg font-semibold leading-snug">{olderEntry.title || "Tanpa judul"}</span>
-                </span>
-              </button>
-            )}
-          </article>
-        )}
+        {view === "baca" && active && <BacaView active={active} theme={theme} proseStyle={proseStyle} entryUrl={entryUrl} setQuoteFor={setQuoteFor} speakingId={speakingId} speak={speak} setImmersive={setImmersive} changeFontScale={changeFontScale} toggleFav={toggleFav} admin={admin} openEdit={openEdit} removeEntry={removeEntry} openEntry={openEntry} olderEntry={olderEntry} setView={setView} />}
 
         {view === "baca" && !active && <BacaNotFoundView setView={setView} />}
 
-        {view === "kenangan" && (
-          <>
-          <section className="fade-in mx-auto max-w-5xl">
-            <PageHero
-              tone="dark"
-              pill="Arsip momen"
-              title={<>Ruang <em className="font-playfair italic opacity-60">kenangan</em></>}
-              sub="Cerita dan momen yang tidak ingin dilupakan."
-            />
-            <p className="font-quote mt-3 text-center text-xl italic text-white/85">
-              “Yang terlupakan, seolah tak pernah terjadi.”
-            </p>
-            {memories.length > 0 && (
-              <p className="mt-2 text-center text-xs uppercase tracking-[0.2em] text-white/60">
-                {memories.length} cerita{memorySpan}
-              </p>
-            )}
-            {admin && (
-              <div className="mx-auto mt-6 max-w-2xl">
-                <MemoryForm onAdd={(m) => setMemories((p) => [m, ...p])} />
-              </div>
-            )}
-            <div className="band mt-6 p-4 sm:p-6">
-            <div className="stagger grid gap-4 sm:grid-cols-2">
-              {memories.map((m, i) => (
-                <div key={m.id} className="card card-lift overflow-hidden" style={{ ["--i" as string]: Math.min(i, 6) }}>
-                  {m.photo ? (
-                    <img src={m.photo.startsWith("data:") ? m.photo : `${import.meta.env.BASE_URL}${m.photo}`} alt="" loading="lazy" className="h-44 w-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
-                  ) : (
-                    <div className="h-1.5" style={{ background: "linear-gradient(to right, var(--accent), transparent)" }} />
-                  )}
-                  <div className="p-5">
-                    <p className="text-xs uppercase tracking-widest opacity-60">{m.memoryDate} {m.location ? `· ${m.location}` : ""}</p>
-                    <h3 className="font-onest mt-1 text-xl font-semibold tracking-[-0.8px]">{m.title}</h3>
-                    <p className="mt-1 text-sm opacity-80">{m.story}</p>
-                    {admin && <button onClick={() => setMemories((p) => p.filter((x) => x.id !== m.id))} className="btn-mini mt-3">Hapus</button>}
-                  </div>
-                </div>
-              ))}
-              {memories.length === 0 && (
-                <p className="opacity-70 sm:col-span-2">
-                  {admin ? "Belum ada kenangan. Tambahkan momen pertamamu di atas." : "Belum ada kenangan yang dibagikan."}
-                </p>
-              )}
-            </div>
-            </div>
-          </section>
-            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
-            </>
-        )}
+        {view === "kenangan" && <KenanganView memories={memories} setMemories={setMemories} admin={admin} memorySpan={memorySpan} setView={setView} />}
 
         {view === "timeline" && <TimelineView entries={entries} openEntry={openEntry} setView={setView} />}
 
-        {view === "kapsul" && (
-          <>
-          <section className="fade-in mx-auto max-w-5xl">
-            <PageHero
-              tone="dark"
-              pill="Kapsul waktu"
-              title={<>Surat masa <em className="font-playfair italic opacity-60">depan</em></>}
-              sub="Tulis pesan untuk dirimu di masa depan. Dibuka kembali saat waktunya tiba. Kapsul tersimpan di peramban ini saja."
-            />
-            {admin && (
-              <div className="mx-auto mt-6 max-w-2xl">
-                <CapsuleForm onAdd={(k) => setCapsules((p) => [k, ...p])} />
-              </div>
-            )}
-            <div className="band mx-auto mt-6 grid max-w-2xl gap-3 p-4 sm:p-6">
-              {[...capsules]
-                .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-                .map((k) =>
-                  isCapsuleOpen(k) ? (
-                    <article key={k.id} className="card card-lift p-5">
-                      <p className="eyebrow">Dibuka {formatDateLong(`${k.openDate}T00:00:00`)}</p>
-                      <span className="sheet-icon mb-3 mt-3" aria-hidden="true">
-                        <MailOpen className="h-5 w-5" strokeWidth={2} />
-                      </span>
-                      <h3 className="font-onest mt-1 text-xl font-semibold tracking-[-0.8px]">{k.title}</h3>
-                      <p className="prose-read mt-2 whitespace-pre-wrap text-[1rem]" dir="auto">{k.message}</p>
-                      {admin && (
-                        <button onClick={() => setCapsules((p) => p.filter((x) => x.id !== k.id))} className="btn-mini mt-3">
-                          Hapus
-                        </button>
-                      )}
-                    </article>
-                  ) : (
-                    <div key={k.id} className="card p-5 opacity-90">
-                      <p className="flex items-center gap-2 text-xs uppercase tracking-widest opacity-60">
-                        <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                        Terkunci · dibuka {formatDateLong(`${k.openDate}T00:00:00`)}
-                      </p>
-                      <h3 className="font-onest mt-1 text-xl font-semibold tracking-[-0.8px]">{k.title}</h3>
-                      <p className="mt-1 text-sm opacity-70">
-                        {daysUntilOpen(k) <= 0 ? "Waktunya hampir tiba." : `${daysUntilOpen(k)} hari lagi.`} Ada pesan dari masa lalu menunggumu.
-                      </p>
-                    </div>
-                  ),
-                )}
-              {capsules.length === 0 && (
-                <p className="opacity-70">
-                  {admin ? "Belum ada kapsul. Tulis pesan pertamamu untuk masa depan di atas." : "Belum ada kapsul waktu di sini."}
-                </p>
-              )}
-            </div>
-          </section>
-            <LandingFooter go={setView} onAdmin={() => setView("pengaturan")} />
-            </>
-        )}
+        {view === "kapsul" && <KapsulView capsules={capsules} setCapsules={setCapsules} admin={admin} setView={setView} />}
 
         {view === "tentang" && <TentangView />}
 
-        {view === "pengaturan" && (
-          <section className="fade-in mx-auto max-w-3xl">
-            <p className="eyebrow">Kelola</p>
-            <h2 className="font-display mt-1 text-3xl font-medium md:text-4xl">Pengaturan</h2>
-            {!admin ? (
-              <AdminLogin
-                onSuccess={() => {
-                  setAdmin(true);
-                  setView("senandika");
-                }}
-              />
-            ) : (
-              <>
-              <div className="card mt-4 border p-6" style={{ borderColor: "color-mix(in srgb, var(--accent) 55%, transparent)" }}>
-                <h3 className="font-display text-xl">Mode admin aktif.</h3>
-                <p className="mt-1 text-sm opacity-70">
-                  Kamu bisa menulis, mengubah, dan menghapus. Agar tulisan tampil untuk semua pengunjung,
-                  ekspor file publikasi lalu ganti <code>src/data/published.ts</code> di repo dan push.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <button onClick={() => openNew()} className="btn-primary px-5 py-2 text-sm">+ Tulis Senandika</button>
-                  <button
-                    onClick={() => download("published.ts", toPublishedTs(entries, memories, capsules), "text/plain")}
-                    className="btn-ghost px-5 py-2 text-sm"
-                  >
-                    Export file publikasi
-                  </button>
-                  <button onClick={handleReset} className="btn-ghost px-5 py-2 text-sm">Reset ke publikasi</button>
-                  <button
-                    onClick={() => { adminLogout(); setAdmin(false); setView("landing"); }}
-                    className="btn-ghost px-5 py-2 text-sm"
-                  >
-                    Keluar
-                  </button>
-                </div>
-              </div>
-              <div className="card mt-4 p-6">
-                <h3 className="font-display text-xl">Cara menerbitkan</h3>
-                <ol className="mt-2 list-decimal space-y-2 pl-6 text-sm opacity-85">
-                  <li>Tulis atau ubah seperti biasa. Semuanya tersimpan otomatis di peramban ini.</li>
-                  <li>Tekan <strong>Export file publikasi</strong>, ganti isi <code>src/data/published.ts</code> di repo dengan file itu, lalu push. Deploy berjalan otomatis.</li>
-                  <li>Untuk tulisan <strong>baru</strong>, beri tahu saya agar dibuatkan kartu share-nya sebelum push.</li>
-                  <li>Kapsul dan foto kenangan upload tetap di peramban dan tidak ikut terbit.</li>
-                </ol>
-              </div>
-              {drafts.length > 0 && (
-                <div className="card mt-4 p-6">
-                  <h3 className="font-display text-xl">Lanjutkan draft ({drafts.length})</h3>
-                  <div className="mt-3 space-y-2">
-                    {drafts.map((d) => (
-                      <button key={d.id} onClick={() => openEdit(d)} className="card card-lift block w-full p-3 text-left">
-                        <span className="font-display">{d.title || "Tanpa judul"}</span>
-                        <span className="block text-xs opacity-60">{d.content.slice(0, 80)}{d.content.length > 80 ? "…" : ""}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              </>
-            )}
-            <div className="card mt-4 p-6">
-              <h3 className="font-semibold">Tema</h3>
-              <button onClick={() => setThemeState(theme === "dark" ? "light" : "dark")} className="btn-ghost mt-2 text-sm">
-                Saat ini: {theme === "dark" ? "Gelap" : "Terang"} · alihkan
-              </button>
-            </div>
-            <div className="card mt-4 p-6">
-              <h3 className="font-semibold">Data</h3>
-              <p className="mt-1 text-sm opacity-70">Tulisan pribadi bukan produk untuk dijual. Simpan salinan kapan pun.</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button onClick={() => download("senandika-backup.json", JSON.stringify({ entries, memories }, null, 2), "application/json")} className="btn-ghost text-sm">Export JSON</button>
-                {admin && (
-                  <button
-                    onClick={() => {
-                      if (window.confirm("Hapus seluruh data lokal? Tindakan ini tidak dapat dikembalikan.")) {
-                        setEntries([]); setMemories([]); setCapsules([]);
-                      }
-                    }}
-                    className="btn-ghost text-sm"
-                  >
-                    Hapus semua data
-                  </button>
-                )}
-              </div>
-            </div>
-          </section>
-        )}
+        {view === "pengaturan" && <PengaturanView admin={admin} setAdmin={setAdmin} setView={setView} openNew={openNew} entries={entries} memories={memories} capsules={capsules} handleReset={handleReset} drafts={drafts} openEdit={openEdit} theme={theme} setThemeState={setThemeState} setEntries={setEntries} setMemories={setMemories} setCapsules={setCapsules} />}
       </main>
       )}
 
