@@ -104,7 +104,6 @@ body::before {
 
 .accent-word {
   font-style: italic;
-  color: var(--accent);
   white-space: nowrap;
 }
 
