@@ -46,8 +46,8 @@ async function renderQuoteCard(entry: Entry, coverUrl: string | null): Promise<B
   if (!ctx) throw new Error("canvas tak didukung");
 
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#16283a");
-  bg.addColorStop(1, "#0b1520");
+  bg.addColorStop(0, "#241c14");
+  bg.addColorStop(1, "#1a1410");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 

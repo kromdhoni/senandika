@@ -50,10 +50,10 @@ export default function LandingFeatures({ go }: { go: (v: View) => void }) {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#2e86c1]/15 bg-[#2e86c1]/5 px-4 py-1.5"
+            className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#b5654a]/15 bg-[#b5654a]/5 px-4 py-1.5"
           >
-            <Sparkles className="h-4 w-4 text-[#2e86c1]" />
-            <span className="font-inter text-base font-normal leading-6 tracking-[-0.3px] text-[#2e86c1]">
+            <Sparkles className="h-4 w-4 text-[#b5654a]" />
+            <span className="font-inter text-base font-normal leading-6 tracking-[-0.3px] text-[#b5654a]">
               Isi Senandika
             </span>
           </motion.div>
@@ -63,7 +63,7 @@ export default function LandingFeatures({ go }: { go: (v: View) => void }) {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="font-onest mt-6 w-full max-w-[686px] text-center text-[32px] font-semibold leading-tight tracking-[-1.2px] text-[#1d1d1f] sm:text-[40px] lg:text-[52px] lg:leading-[58px]"
+            className="font-onest mt-6 w-full max-w-[686px] text-center text-[32px] font-semibold leading-tight tracking-[-1.2px] text-[#2b2520] sm:text-[40px] lg:text-[52px] lg:leading-[58px]"
           >
             Semua perasaan punya{" "}
             <span className="font-playfair font-semibold italic text-black/40">rumah</span>
@@ -90,13 +90,13 @@ export default function LandingFeatures({ go }: { go: (v: View) => void }) {
                 />
               </div>
               <div className="flex flex-col gap-2 p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#2e86c1]/20 bg-[#2e86c1]/5">
-                  <c.icon className="h-5 w-5 text-[#2e86c1]" strokeWidth={2.2} />
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#b5654a]/20 bg-[#b5654a]/5">
+                  <c.icon className="h-5 w-5 text-[#b5654a]" strokeWidth={2.2} />
                 </span>
-                <h3 className="font-onest text-xl font-semibold tracking-[-0.8px] text-[#1d1d1f]">
+                <h3 className="font-onest text-xl font-semibold tracking-[-0.8px] text-[#2b2520]">
                   {c.title}
                 </h3>
-                <p className="font-inter text-base font-normal leading-relaxed text-[#1d1d1f]/80">
+                <p className="font-inter text-base font-normal leading-relaxed text-[#2b2520]/80">
                   {c.desc}
                 </p>
               </div>

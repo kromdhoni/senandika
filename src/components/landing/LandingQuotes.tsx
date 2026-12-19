@@ -31,13 +31,13 @@ export default function LandingQuotes({
           initial={{ y: 10, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
-          className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2e86c1]/10 bg-[#2e86c1]/5 px-3 py-1"
+          className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#b5654a]/10 bg-[#b5654a]/5 px-3 py-1"
         >
-          <Quote className="h-3.5 w-3.5 text-[#2e86c1]" />
-          <span className="text-[14px] font-medium text-[#2e86c1]">Pilihan larik</span>
+          <Quote className="h-3.5 w-3.5 text-[#b5654a]" />
+          <span className="text-[14px] font-medium text-[#b5654a]">Pilihan larik</span>
         </motion.div>
 
-        <h2 className="font-onest mb-12 max-w-[690px] text-center text-[28px] font-semibold leading-tight tracking-tight text-[#1d1d1f] sm:text-[36px] md:text-[52px]">
+        <h2 className="font-onest mb-12 max-w-[690px] text-center text-[28px] font-semibold leading-tight tracking-tight text-[#2b2520] sm:text-[36px] md:text-[52px]">
           Kata yang <i className="text-black/40">tinggal</i> di kepala
         </h2>
 
@@ -55,7 +55,7 @@ export default function LandingQuotes({
               {cur.cover && (
                 <img src={`${base}${cur.cover}`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
               )}
-              <div className="absolute inset-0 bg-[#0b1520]/72" />
+              <div className="absolute inset-0 bg-[#1a1410]/72" />
               <div className="relative flex min-h-[320px] flex-col items-center justify-center px-8 py-12 text-center md:min-h-[360px]">
                 <p className="font-quote max-w-[560px] text-[22px] italic leading-snug text-white md:text-[28px]">
                   “{excerpt}”
@@ -74,7 +74,7 @@ export default function LandingQuotes({
             aria-label="Larik sebelumnya"
             className="flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white transition-colors hover:bg-black/5"
           >
-            <ArrowLeft className="h-5 w-5 text-[#1d1d1f]" />
+            <ArrowLeft className="h-5 w-5 text-[#2b2520]" />
           </button>
           <div className="flex gap-1.5">
             {poems.map((p, i) => (
@@ -85,7 +85,7 @@ export default function LandingQuotes({
                 className="h-1.5 rounded-full"
                 style={{
                   width: i === idx % poems.length ? "20px" : "6px",
-                  background: i === idx % poems.length ? "#2e86c1" : "rgba(0,0,0,0.15)",
+                  background: i === idx % poems.length ? "#b5654a" : "rgba(0,0,0,0.15)",
                 }}
               />
             ))}
@@ -93,7 +93,7 @@ export default function LandingQuotes({
           <button
             onClick={() => setIdx((i) => (i + 1) % poems.length)}
             aria-label="Larik berikutnya"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1d1d1f] transition-colors hover:bg-black"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2b2520] transition-colors hover:bg-black"
           >
             <ArrowRight className="h-5 w-5 text-white" />
           </button>

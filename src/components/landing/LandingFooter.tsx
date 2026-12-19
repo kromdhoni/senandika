@@ -18,7 +18,7 @@ export default function LandingFooter({
   ];
 
   return (
-    <footer className="relative flex w-full flex-col items-center overflow-hidden bg-[#0b1520]">
+    <footer className="relative flex w-full flex-col items-center overflow-hidden bg-[#1a1410]">
       <section className="relative z-10 mx-auto flex w-full max-w-[1248px] flex-col items-center px-6 pb-0 pt-[100px]">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -49,10 +49,10 @@ export default function LandingFooter({
         >
           <button
             onClick={() => go("senandika")}
-            className="flex h-14 items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-[#0b1520] transition-transform hover:scale-[1.03]"
+            className="flex h-14 items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-[#1a1410] transition-transform hover:scale-[1.03]"
           >
             <span className="font-inter text-[18px] font-medium leading-[28px]">Jelajahi Koleksi</span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0b1520]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1a1410]">
               <ArrowUpRight className="h-4 w-4 text-white" />
             </span>
           </button>

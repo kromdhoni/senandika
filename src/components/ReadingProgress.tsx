@@ -23,7 +23,7 @@ export default function ReadingProgress() {
   }, []);
   return (
     <div className="fixed inset-x-0 top-0 z-50 h-[3px]" aria-hidden="true">
-      <div className="h-full" style={{ width: `${p * 100}%`, background: "linear-gradient(to right, var(--accent), #7fb3d5)" }} />
+      <div className="h-full" style={{ width: `${p * 100}%`, background: "linear-gradient(to right, var(--accent), #e0b590)" }} />
     </div>
   );
 }

@@ -22,10 +22,10 @@ export default function PageHero({
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="flex items-center gap-2 rounded-full border border-[#2e86c1]/15 bg-[#2e86c1]/5 px-4 py-1.5"
+        className="flex items-center gap-2 rounded-full border border-[#b5654a]/15 bg-[#b5654a]/5 px-4 py-1.5"
       >
-        <Sparkles className={`h-4 w-4 ${dark ? "text-[#7fb3d5]" : "text-[#2e86c1]"}`} />
-        <span className={`font-inter text-sm font-normal ${dark ? "text-[#7fb3d5]" : "text-[#2e86c1]"}`}>{pill}</span>
+        <Sparkles className={`h-4 w-4 ${dark ? "text-[#e0b590]" : "text-[#b5654a]"}`} />
+        <span className={`font-inter text-sm font-normal ${dark ? "text-[#e0b590]" : "text-[#b5654a]"}`}>{pill}</span>
       </motion.div>
       <motion.h2
         initial={{ y: 20, opacity: 0 }}

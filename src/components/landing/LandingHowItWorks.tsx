@@ -69,7 +69,7 @@ export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
   const active = STEPS.find((s) => s.id === activeTab) ?? STEPS[0];
 
   return (
-    <section className="w-full overflow-hidden bg-[#F4F8FC] py-20 lg:py-28">
+    <section className="w-full overflow-hidden bg-[#f6f1e8] py-20 lg:py-28">
       <div className="relative mx-auto w-full max-w-[1248px] px-4 md:px-6">
         <div className="flex flex-col items-start gap-12 lg:gap-14">
           <div className="flex flex-col items-start">
@@ -77,10 +77,10 @@ export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
               initial={{ x: -20, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true }}
-              className="mb-6 flex items-center gap-2 whitespace-nowrap rounded-full border border-[#2e86c1]/10 bg-[#2e86c1]/5 px-4 py-1.5"
+              className="mb-6 flex items-center gap-2 whitespace-nowrap rounded-full border border-[#b5654a]/10 bg-[#b5654a]/5 px-4 py-1.5"
             >
-              <Sparkles className="h-4 w-4 text-[#2e86c1]" strokeWidth={2.5} />
-              <span className="font-inter text-center text-base font-normal leading-6 tracking-[-0.3px] text-[#2e86c1]">
+              <Sparkles className="h-4 w-4 text-[#b5654a]" strokeWidth={2.5} />
+              <span className="font-inter text-center text-base font-normal leading-6 tracking-[-0.3px] text-[#b5654a]">
                 Cara menikmati
               </span>
             </motion.div>
@@ -90,7 +90,7 @@ export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="font-onest w-full max-w-[556px] text-left text-[32px] font-semibold leading-tight tracking-[-1.2px] text-[#1d1d1f] sm:text-[44px] lg:text-[52px] lg:leading-[58px]"
+              className="font-onest w-full max-w-[556px] text-left text-[32px] font-semibold leading-tight tracking-[-1.2px] text-[#2b2520] sm:text-[44px] lg:text-[52px] lg:leading-[58px]"
             >
               Empat cara <span className="font-playfair font-semibold italic text-black/40">sederhana</span> merasakannya
             </motion.h2>
@@ -112,13 +112,13 @@ export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
                     onClick={() => setActiveTab(step.id)}
                     className={cn(
                       "flex shrink-0 items-center gap-3 rounded-xl px-4 py-2.5 transition-all duration-300 sm:px-6",
-                      isActive ? "bg-white" : "hover:bg-[#F4F8FC]",
+                      isActive ? "bg-white" : "hover:bg-[#f6f1e8]",
                     )}
                   >
-                    <step.icon className={cn("h-[22px] w-[22px]", isActive ? "text-[#2e86c1]" : "text-[#1d1d1f]/60")} strokeWidth={2.5} />
+                    <step.icon className={cn("h-[22px] w-[22px]", isActive ? "text-[#b5654a]" : "text-[#2b2520]/60")} strokeWidth={2.5} />
                     <span className={cn(
                       "font-inter whitespace-nowrap text-base leading-[28px] sm:text-[18px]",
-                      isActive ? "font-medium text-[#2e86c1]" : "font-normal text-[#1d1d1f]/60",
+                      isActive ? "font-medium text-[#b5654a]" : "font-normal text-[#2b2520]/60",
                     )}>
                       {step.label}
                     </span>
@@ -137,7 +137,7 @@ export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
                     transition={{ duration: 0.3 }}
                     className="mb-3 flex h-16 w-16 items-center justify-center rounded-xl border border-black/10 bg-white p-4 shadow-sm"
                   >
-                    <active.icon className="h-8 w-8 text-[#2e86c1]" strokeWidth={2.2} />
+                    <active.icon className="h-8 w-8 text-[#b5654a]" strokeWidth={2.2} />
                   </motion.div>
 
                   <motion.h3
@@ -145,7 +145,7 @@ export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.3 }}
-                    className="font-onest mb-4 text-[28px] font-semibold leading-tight tracking-[-1px] text-[#1d1d1f] lg:text-[34px] lg:leading-[38px]"
+                    className="font-onest mb-4 text-[28px] font-semibold leading-tight tracking-[-1px] text-[#2b2520] lg:text-[34px] lg:leading-[38px]"
                   >
                     {active.heading}
                   </motion.h3>
@@ -155,7 +155,7 @@ export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.1, duration: 0.3 }}
-                    className="font-inter mb-8 text-base font-normal leading-relaxed text-[#1d1d1f]/80 lg:text-[18px] lg:leading-[28px]"
+                    className="font-inter mb-8 text-base font-normal leading-relaxed text-[#2b2520]/80 lg:text-[18px] lg:leading-[28px]"
                   >
                     {active.subheading}
                   </motion.p>
@@ -169,10 +169,10 @@ export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
                         transition={{ delay: 0.2 + i * 0.1, duration: 0.3 }}
                         className="flex items-center gap-3"
                       >
-                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2e86c1]/10">
-                          <Check className="h-3 w-3 text-[#2e86c1]" strokeWidth={3} />
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#b5654a]/10">
+                          <Check className="h-3 w-3 text-[#b5654a]" strokeWidth={3} />
                         </div>
-                        <span className="font-inter text-base font-medium leading-6 tracking-[-0.3px] text-[#1d1d1f]">
+                        <span className="font-inter text-base font-medium leading-6 tracking-[-0.3px] text-[#2b2520]">
                           {item}
                         </span>
                       </motion.div>
@@ -200,7 +200,7 @@ export default function LandingHowItWorks({ go }: { go: (v: View) => void }) {
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   </AnimatePresence>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1520]/55 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a1410]/55 via-transparent to-transparent" />
                 </div>
               </div>
             </div>

@@ -5,7 +5,7 @@ export default function PageBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
       <NightMedia className="h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-[#0b1520]/72" />
+      <div className="absolute inset-0 bg-[#1a1410]/72" />
     </div>
   );
 }

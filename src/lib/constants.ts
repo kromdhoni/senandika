@@ -21,12 +21,12 @@ export const TYPE_ICON = {
 
 /** Gradasi sampul per jenis tulisan (dipakai saat entri tanpa cover). */
 export const TYPE_COVER: Record<EntryType, string> = {
-  LETTER: "linear-gradient(120deg, #2e86c1, #1a5276)",
-  JOURNAL: "linear-gradient(120deg, #5dade2, #2e86c1)",
-  MEMORY: "linear-gradient(120deg, #1a5276, #0e3a53)",
-  PRAYER: "linear-gradient(120deg, #85c1e9, #2e86c1)",
-  POEM: "linear-gradient(120deg, #2e86c1, #7fb3d5)",
-  NOTE: "linear-gradient(120deg, #a9cce3, #5499c7)",
+  LETTER: "linear-gradient(120deg, #b5654a, #7d4433)",
+  JOURNAL: "linear-gradient(120deg, #c07a52, #9a5c3a)",
+  MEMORY: "linear-gradient(120deg, #8a7c5a, #665c40)",
+  PRAYER: "linear-gradient(120deg, #d9a06f, #b5793f)",
+  POEM: "linear-gradient(120deg, #c98a6a, #a5643f)",
+  NOTE: "linear-gradient(120deg, #d8c3b8, #b09a83)",
 };
 
 /** Larik typewriter di hero landing. */

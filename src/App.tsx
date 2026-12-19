@@ -305,7 +305,7 @@ export default function App() {
     });
   }
 
-  const proseStyle = { fontSize: `calc(1.075rem + ${fontScale * 0.125}rem)` };
+  const proseStyle = { fontSize: `calc(1.1875rem + ${fontScale * 0.125}rem)` };
 
   const marqueeLines = useMemo(
     () => entries.filter((e) => e.type === "POEM").slice(0, 8).map((e) => e.content.split("\n")[0]),
